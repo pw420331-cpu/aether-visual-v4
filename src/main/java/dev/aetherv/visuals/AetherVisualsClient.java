@@ -1,4 +1,3 @@
-
 package dev.aetherv.visuals;
 
 import net.fabricmc.api.ClientModInitializer;
@@ -190,7 +189,8 @@ public final class AetherVisualsClient implements ClientModInitializer {
         context.fill(x, y + 2, x + 3, y + height, accent);
         context.fill(x + 10, y + 31, x + width - 10, y + 32, 0x553D4355);
 
-        context.drawTextWithShadow(client.textRenderer, Text.literal("AETHER"), x + 11, y + 9, 0xFFF4F2FF);
+        // Ostry tekst bez cienia, który może sprawiać wrażenie rozmycia.
+        context.drawText(client.textRenderer, Text.literal("AETHER"), x + 11, y + 9, 0xFFF4F2FF, false);
         context.drawText(client.textRenderer, Text.literal("VISUALS"), x + 57, y + 9, accent, false);
 
         int activeCount = 0;
@@ -205,8 +205,9 @@ public final class AetherVisualsClient implements ClientModInitializer {
 
         int fps = client.getCurrentFps();
         context.fill(x + width - 52, y + 7, x + width - 10, y + 24, 0xFF292D40);
-        context.drawCenteredTextWithShadow(client.textRenderer, Text.literal(fps + " FPS"),
-                x + width - 31, y + 12, 0xFFE2E5F0);
+        Text fpsText = Text.literal(fps + " FPS");
+        int fpsTextX = x + width - 31 - client.textRenderer.getWidth(fpsText) / 2;
+        context.drawText(client.textRenderer, fpsText, fpsTextX, y + 12, 0xFFE2E5F0, false);
 
         context.drawText(client.textRenderer,
                 Text.literal(activeCount + (activeCount == 1 ? " MODULE ACTIVE" : " MODULES ACTIVE")),
